@@ -26,3 +26,4 @@ Carpeta de trabajo con venv `v` (skia-python 144, faster-whisper, piper-tts, lib
 Voz: huggingface.co/rhasspy/piper-voices es_ES-davefx-medium con `lat.json` en `voices/`. Whisper en `wm/`.
 Archivos de `motor/` en la raíz; una carpeta por episodio con script.json, new.py y cover.py, y enlaces a fonts, voices, wm y v.
 Orden: takes.sh (voz y tiempos), run.sh (escenas, hoja de contacto, portada, mezcla), render1.py k 4, fin.sh (une y pone la miniatura).
+- Los videos se dejan programados directamente en Facebook (create_video_post con scheduled_publish_time); las tareas diarias de publicación están apagadas.
