@@ -1,0 +1,68 @@
+[
+[
+"hook",
+"¿Duermes con el ventilador encendido y la puerta cerrada? En Corea del Sur te dirían que quizás no despiertes.",
+"ventilador encendido cerrada Corea no despiertes",
+0
+],
+[
+"seoul",
+"Verano en Seúl. Hace tanto calor que nadie puede dormir. Un joven cierra la puerta, cierra la ventana, y pone el ventilador directo a su cara.",
+"Seúl calor cierra ventilador cara",
+0
+],
+[
+"knock",
+"A la mañana siguiente, su madre toca la puerta. Una vez. Dos veces. Nadie contesta.",
+"madre puerta Nadie contesta",
+1
+],
+[
+"name",
+"Lo llaman la muerte por ventilador. Y durante décadas, muchísima gente lo creyó.",
+"muerte ventilador décadas creyó",
+0
+],
+[
+"theory",
+"Decían que las aspas se comían el oxígeno. Que creaban un vacío delante de tu boca. O que te congelaban mientras dormías.",
+"aspas oxígeno vacío boca congelaban",
+0
+],
+[
+"news",
+"Y no era solo cosa de abuelas. Un periódico ya lo advertía en 1927. Y en 2006, una agencia de consumo lo puso entre los grandes peligros del verano.",
+"abuelas periódico 1927 2006 peligros",
+0
+],
+[
+"timer",
+"Por eso, en muchas casas, nadie dormía sin poner antes el temporizador, para que el ventilador se apagara solo.",
+"nadie temporizador apagara solo",
+0
+],
+[
+"truth",
+"¿Y es verdad? No. Un ventilador no gasta el oxígeno: solo mueve el aire. Los médicos no han encontrado pruebas de que mate a nadie.",
+"verdad No oxígeno mueve aire médicos pruebas",
+0
+],
+[
+"cause",
+"Entonces, ¿de qué murieron? Seguramente de otras causas, como un problema del corazón. El ventilador solo estaba ahí, encendido, cuando los encontraron.",
+"murieron causas corazón ahí encontraron",
+0
+],
+[
+"you",
+"Así que esta noche duerme tranquilo. Pero si oyes que el ventilador se apaga solo, y tú no pusiste el temporizador, no abras los ojos.",
+"tranquilo apaga solo no temporizador ojos",
+1
+],
+[
+"cta",
+"¿Qué te prohibía tu mamá antes de dormir? Escríbelo en los comentarios. Y dime la verdad:",
+"prohibía mamá dormir comentarios verdad",
+0
+]
+]

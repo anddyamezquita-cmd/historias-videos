@@ -1,0 +1,10 @@
+from scenes import *
+s=skia.Surface(1080,1080);c=s.getCanvas();c.save();c.translate(0,-420);grad(c,[0x1A0710,0xA01830,0x3A0812],[0,.5,1]);circ(c,540,960,455,0xF2B632,0);rays(c,540,960,0,0xFFFFFF,.10);char(c,540,2075,2.1,WOMAN,dict(mask=1,lid=.18,look=(0,.05),noblink=1,browup=.4),1);c.restore();s.makeImageSnapshot().save('perfil.png',skia.kPNG)
+w,h=1640,924;s=skia.Surface(w,h);c=s.getCanvas()
+c.save();c.translate(0,-620)
+c.save();c.translate(20,0);street(c,'night',430,1);c.restore();fog(c,3,1430,.2)
+c.drawRect(skia.Rect.MakeXYWH(0,0,w,H),fill(0x050B1D,.5))
+char(c,1270,1720,1.32,WOMAN,dict(mask=1,lid=.2,look=(-.6,.3),noblink=1,tilt=-6),1);char(c,1010,1560,.95,KID,dict(mouth='o',brow=-1.2,browup=1,look=(.8,-.5),sweat=1),1);c.restore()
+for i,(a,z) in enumerate((('NO LO CUENTES',0xFFFFFF),('DE NOCHE',0xF2EA1E))):text(c,a,190,400+i*125,[74,112][i],z,18,align=0)
+text(c,'Leyendas del mundo en minuto y medio',190,600,32,0xFFFFFF,9,w=800,align=0)
+s.makeImageSnapshot().save('portada_fb.png',skia.kPNG)

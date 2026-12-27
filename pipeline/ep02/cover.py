@@ -1,0 +1,10 @@
+from scenes import *
+s=skia.Surface(W,H);c=s.getCanvas()
+c.save();c.clipRect(skia.Rect.MakeWH(W,960));c.translate(0,-430);river(c,1);c.restore()
+c.save();c.clipRect(skia.Rect.MakeWH(W,960));G_(c,770,1400,1.5,dict(mouth='o',look=(-.6,.4),veila=.25),1);char(c,290,1190,1.45,BOY,dict(mouth='wave',brow=-1.3,browup=1,look=(.9,-.3),sweat=1,noblink=1),1);c.restore()
+c.save();c.clipRect(skia.Rect.MakeLTRB(0,960,W,H));grad(c,[0x06301B,0x06301B,0x1E8A4D]);rays(c,540,1700,0,0xF2EA1E,.12);char(c,540,2310,1.9,BOY,dict(mouth='grin',brow=.5,look=(.2,-.3),noblink=1,armL=((-80,30),(-120,-70)),armR=((80,30),(120,-70))),1);c.restore()
+c.drawPath(poly([(-10,800),(1090,745),(1090,1185),(-10,1240)]),fill(0x1D1826))
+for a,b in((800,745),(1240,1185)):c.drawLine(-10,a,1090,b,line(0xF2EA1E,16))
+text(c,'¿LA OYES',540,935,158,0xF2EA1E);text(c,'LLORAR?',540,1085,170,0xF2EA1E);text(c,'la regla de La Llorona',540,1170,56)
+tag(c,'SE OYE LEJOS',540,250,1,0xD8263C,0xFFFFFF,84,0,'x');tag(c,'SE OYE CERCA',540,1350,1,0x2BA85A,0xFFFFFF,84,0,'v')
+s.makeImageSnapshot().save('cover.png',skia.kPNG)
