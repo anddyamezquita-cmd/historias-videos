@@ -15,3 +15,14 @@
 5. Rusia: la Volga negra / Guatemala: La Siguanaba
 6. Brasil: la rubia del baño / Filipinas: la Dama Blanca de Balete Drive
 7. Chile: El Caleuche / Argentina: la Luz Mala
+
+## Plan aprobado por el usuario (27 dic 2026)
+- 2 videos diarios desde el 28 dic; calendario y estado en `calendario.json`.
+- Al pasar 6 días (2 ene, tras el último video) está autorizado crear los nuevos y programarlos para la semana siguiente.
+- No publicar NUNCA esta serie en «Cosas que pasan» ni en «Lo viste en el mapa».
+
+## Reconstruir el motor (episodios 3 en adelante)
+Carpeta de trabajo con venv `v` (skia-python 144, faster-whisper, piper-tts, librosa, scipy, soundfile, pillow; apt libegl1 libgl1 ffmpeg).
+Voz: huggingface.co/rhasspy/piper-voices es_ES-davefx-medium con `lat.json` en `voices/`. Whisper en `wm/`.
+Archivos de `motor/` en la raíz; una carpeta por episodio con script.json, new.py y cover.py, y enlaces a fonts, voices, wm y v.
+Orden: takes.sh (voz y tiempos), run.sh (escenas, hoja de contacto, portada, mezcla), render1.py k 4, fin.sh (une y pone la miniatura).

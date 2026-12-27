@@ -1,0 +1,63 @@
+{
+ "zona": "America/Santo_Domingo",
+ "pagina": {
+  "nombre": null,
+  "id": null
+ },
+ "publicaciones": [
+  {
+   "fecha": "2026-12-28",
+   "hora": "11:00",
+   "episodio": "ep01_kuchisake-onna",
+   "video_url": "https://raw.githubusercontent.com/anddyamezquita-cmd/historias-videos/main/videos/ep01_kuchisake-onna.mp4",
+   "descripcion": "¿Soy bonita? 😷 Si una mujer con mascarilla te hace esta pregunta de noche, piensa muy bien la respuesta.\n\n🇯🇵 Kuchisake-onna, la leyenda que aterrorizó a los niños de Japón.\n\n💬 ¿Qué le responderías tú?\n\n#leyendasurbanas #japon #kuchisakeonna #historiasdeterror #mitos",
+   "estado": "pendiente",
+   "resultado": null
+  },
+  {
+   "fecha": "2026-12-28",
+   "hora": "19:30",
+   "episodio": "ep02_la-llorona",
+   "video_url": "https://raw.githubusercontent.com/anddyamezquita-cmd/historias-videos/main/videos/ep02_la-llorona.mp4",
+   "descripcion": "Si la oyes llorar muy lejos… corre: la tienes al lado. 😱\n\n🇲🇽 La Llorona, y el presagio que casi nadie conoce. Quédate hasta el final.\n\n💬 ¿En tu país también la escuchan?\n\n#lallorona #mexico #leyendas #historiasdeterror #mitos",
+   "estado": "pendiente",
+   "resultado": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "11:00",
+   "episodio": "ep03_la-ciguapa",
+   "video_url": "https://raw.githubusercontent.com/anddyamezquita-cmd/historias-videos/main/videos/ep03_la-ciguapa.mp4",
+   "descripcion": "Si encuentras estas huellas en la montaña, NO las sigas. 👣\n\n🇩🇴 La Ciguapa: la mujer de los pies al revés, y lo que casi nadie sabe de su origen.\n\n💬 ¿Alguien de tu familia la ha visto?\n\n#laciguapa #republicadominicana #leyendas #historiasdeterror #mitos",
+   "estado": "pendiente",
+   "resultado": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "hora": "19:30",
+   "episodio": "ep04_muerte-por-ventilador",
+   "video_url": "https://raw.githubusercontent.com/anddyamezquita-cmd/historias-videos/main/videos/ep04_muerte-por-ventilador.mp4",
+   "descripcion": "¿Duermes con el ventilador encendido y la puerta cerrada? 🌀\n\n🇰🇷 En Corea del Sur mucha gente creyó durante décadas que podías no despertar. ¿Es verdad?\n\n💬 ¿Qué te prohibía tu mamá antes de dormir?\n\n#coreadelsur #mitos #leyendasurbanas #curiosidades #historias",
+   "estado": "pendiente",
+   "resultado": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "11:00",
+   "episodio": "ep05_el-silbon",
+   "video_url": "https://raw.githubusercontent.com/anddyamezquita-cmd/historias-videos/main/videos/ep05_el-silbon.mp4",
+   "descripcion": "Si el silbido suena lejos… lo tienes encima. 🎵💀\n\n🇻🇪 El Silbón, el espanto de los llanos, y las 3 cosas que lo hacen huir.\n\n💬 ¿Qué está prohibido hacer de noche en tu pueblo?\n\n#elsilbon #venezuela #leyendas #historiasdeterror #mitos",
+   "estado": "pendiente",
+   "resultado": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "19:30",
+   "episodio": "ep06_la-chica-de-la-curva",
+   "video_url": "https://raw.githubusercontent.com/anddyamezquita-cmd/historias-videos/main/videos/ep06_la-chica-de-la-curva.mp4",
+   "descripcion": "Si la subes a tu auto, no mires el asiento de atrás. 🚗🌧️\n\n🇪🇸 La chica de la curva. Al final vas a saber desde cuándo se aparece.\n\n💬 ¿En qué curva se aparece en tu país?\n\n#lachicadelacurva #españa #leyendasurbanas #historiasdeterror #mitos",
+   "estado": "pendiente",
+   "resultado": null
+  }
+ ]
+}
