@@ -350,10 +350,10 @@ def notes(c,x,y,t,n=7,far=0):
     N=['do','re','mi','fa','sol','la','si']
     for i in range(n):
         k=pop((t-i*.0)/.2);yy=y-i*34+math.sin(t*4+i)*12;circ(c,x+i*118,yy,46,[0xF2EA1E,0xF2B632,0xF08FB0,0x6FD0C0,0x8CCBFF,0xB79CF0,0xFFFFFF][i],8);text(c,N[i],x+i*118,yy+14,40,INK)
-def newspaper(c,x,y,s,title,sub,rot=-4):
+def newspaper(c,x,y,s,title,sub,rot=-4,pic=None):
     c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);rrect(c,-400,-340,800,700,10,0xEDE3CB,11);rrect(c,-360,-305,720,120,4,0x1D1826,0);text(c,title,0,-222,64,0xEDE3CB);text(c,sub,0,-120,50,INK)
     for i in range(9):rrect(c,90,-80+i*44,270-(i%3)*46,18,4,0x9B927F,0)
-    rrect(c,-360,-80,410,390,4,0x9A968E,7);c.save();c.clipRect(skia.Rect.MakeXYWH(-356,-76,402,382));fan(c,-155,330,.75,0,0);c.restore();c.restore()
+    rrect(c,-360,-80,410,390,4,0x9A968E,7);c.save();c.clipRect(skia.Rect.MakeXYWH(-356,-76,402,382));(char(c,-155,560,.95,pic,dict(noblink=1,mouth="flat"),0) if pic else fan(c,-155,330,.75,0,0));c.restore();c.restore()
 def clock(c,x,y,r,h,m):
     circ(c,x,y,r,0xFFFFFF,14)
     for i in range(12):q=i*math.pi/6;c.drawLine(x+r*.8*math.cos(q),y+r*.8*math.sin(q),x+r*.9*math.cos(q),y+r*.9*math.sin(q),line(INK,7))
@@ -378,3 +378,204 @@ def T(c,s,x,y,t,f=0xF2B632,w=0,m=84,r=-3,icon=None):
     z=c.getTotalMatrix().getScaleX();xx=540+(x-540)*z;fw=font(m).measureText(s)+70+(m*1.15 if icon else 0);lim=(2*min(xx,W-xx)-60)/z;m=m*min(1,lim/fw) if fw>lim else m
     tag(c,s,x,y,t,f,0xFFFFFF if w else INK,m,r,icon)
 RED,GRN,YEL,ORG,DRK,WHT=0xD8263C,0x2BA85A,0xF2EA1E,0xF2B632,0x2A2433,0xEAF4FA
+# escenarios de la tanda 2 (episodios 7 a 12)
+CAZ=dict(skin=0xC98F64,hair='short',hairc=0x2A1B18,shirt=0x8A6B3E,legs=0x4A5230,shoe=0x3A2A20,sombrero=0xB08A52,stache=1,seed=1.2)
+PAT=dict(skin=0xD29A70,hair='long',hairc=0x1A1216,iris=0x3A2A20,lidc=0xB8845C,lash=1,seed=.9)
+FIE=dict(PAT,skin=0x8A9A6A,scl=0xF2D64C,iris=0xC0182A,lidc=0x6E7C54)
+NIN=dict(skin=0xF0CDAE,hair='bowl',hairc=0x7A5230,shirt=0x3E78C2,stripe=0xFFFFFF,legs=0x4A5870,shoe=0x5A3A28,kid=1,seed=.4)
+NIA=dict(skin=0xF0CDAE,hair='long',hairc=0xB8803E,shirt=0xD8263C,collar=1,legs=0x39445A,shoe=0x222230,kid=1,lash=1,seed=1.9)
+POL=dict(skin=0xE8C4A0,hair='short',hairc=0x3A2620,coat=0x3B4152,sleeve=0x3B4152,lapel=0x2A2F3E,legs=0x2A2F3E,shoe=0x17131F,seed=1.3)
+DIA=dict(skin=0xB02A34,hair='short',hairc=0x120A10,coat=0x17131F,sleeve=0x17131F,lapel=0x7A1420,legs=0x17131F,shoe=0x17131F,scl=0xF2D64C,iris=0x17131F,lidc=0x8A1E28,seed=2.2)
+VAM=dict(POL,skin=0xD6DCE6,coat=0x1D1826,sleeve=0x1D1826,lapel=0xB01A30,iris=0xC0182A,lidc=0xB4BAC8)
+SOM=dict(POL,skin=0x0B0D18,hairc=0x05060C,coat=0x05060C,sleeve=0x05060C,lapel=0x0B0D18,legs=0x05060C,shoe=0x05060C,scl=0x05060C,iris=0xFF4A5A,lidc=0x0B0D18,browc=0x05060C)
+MUJ=dict(skin=0xC48E66,hair='short',hairc=0x17131F,shirt=0xE8E2D0,legs=0x6A3A2A,shoe=0x3A2420,stache=1,seed=.6)
+SIG=dict(skin=0xC48E66,hair='long',hairc=0x100C14,coat=0xF4F6FA,sleeve=0xF4F6FA,gown=0xDCE6EE,legs=0xC48E66,shoe=0xC48E66,lash=1,seed=1.4)
+JER=dict(skin=0xEFC8A2,hair='short',hairc=0x4A3020,coat=0x39506E,sleeve=0x39506E,lapel=0xE9E2CF,tie=0xD8263C,legs=0x2A3850,shoe=0x17131F,seed=.8)
+MAR=dict(CURVA,hairc=0xE8C860,skin=0xEFE6E2,iris=0x4A86B0,lidc=0xD8CCC8,browc=0xA88838,seed=1.1)
+TAX=dict(skin=0xD9A87C,hair='short',hairc=0x17131F,shirt=0xF2C94C,collar=1,legs=0x39445A,shoe=0x222230,sombrero=None,seed=1.6)
+LOI=dict(MAR,skin=0xE2E6EE,lidc=0xC6CCD8,seed=2.1)
+GU1=dict(NIA,skin=0xB87A50,hairc=0x231619,shirt=0xF4F6FA,seed=.2);GU2=dict(NIA,skin=0xE2B088,hairc=0x6A3E22,shirt=0xF4F6FA,seed=1.0);GU3=dict(NIA,skin=0x8A5636,hair='bun',hairc=0x17131F,shirt=0xF4F6FA,seed=2.6)
+MAU=dict(skin=0xF0D2B4,hair='bun',hairc=0x6A3A22,coat=0x7A2E4A,sleeve=0x7A2E4A,gown=0x5A2038,legs=0x5A2038,shoe=0x2A1A20,lash=1,seed=1.5)
+CAPI=dict(skin=0xC99468,hair='short',hairc=0x17131F,shirt=0x3E5A8A,collar=1,tie=0x1D2A44,legs=0x2A3A5A,shoe=0x17131F,stache=1,seed=2.0)
+PER=dict(skin=0xD9A87C,hair='short',hairc=0x2A2026,shirt=0xF4F0E4,collar=1,tie=0x7A4A2C,legs=0x5A4A3A,shoe=0x3A2A20,seed=.3)
+def grt(c,cols,pos=None):grad(c,cols,pos)
+def floor(c,y,f):c.drawRect(skia.Rect.MakeXYWH(-400,y,2000,1200),fill(f));c.drawLine(-400,y,1600,y,line(INK,11))
+def pata(c,x,y,s,p,t,sp=None):
+    """La Patasola: una sola pierna terminada en pezuna"""
+    sp=sp or PAT;j=p.get('jump');h=0 if j is None else abs(math.sin(j*math.pi))*150
+    c.save();c.translate(x,y);c.drawOval(skia.Rect.MakeLTRB(-90*s,-14*s,90*s,20*s),fill(0,.3));c.translate(0,-h*s);c.scale(s,s);c.rotate(p.get('lean',0))
+    sk=sp['skin'];c.drawLine(0,-210,0,-50,line(INK,56));c.drawLine(0,-210,0,-50,line(sk,38))
+    shape(c,[(-34,-64),(34,-64),(56,2),(6,2),(0,-26),(-6,2),(-56,2)],0x2A1E1C,9)
+    sw=math.sin(t*2)*8;d=0xE9E2D2 if sp is PAT else 0x4A5038
+    limb(c,[(-84,-440),(-130,-350),p.get('hl',(-120,-250))],40,d,sk,24);limb(c,[(84,-440),(130,-350),p.get('hr',(120,-250))],40,d,sk,24)
+    shape(c,[(-86,-470),(-150+sw,-190),(-80+sw,-150),(-20+sw,-180),(40+sw,-146),(100+sw,-180),(150+sw,-190),(86,-470)],d,10)
+    c.translate(0,-575);c.rotate(p.get('tilt',0));headtop(c,118,sp,p,t)
+    if p.get('fang'):
+        for sg in(-1,1):shape(c,[(sg*30-12,44),(sg*30+12,44),(sg*30,86)],0xFFFFFF,5)
+    c.restore()
+def hoofprint(c,x,y,s,a=1):
+    c.save();c.translate(x,y);c.scale(s,s*.6)
+    for sg in(-1,1):c.drawPath(poly([(sg*8,-60),(sg*56,-30,sg*50,50),(sg*20,70,sg*8,40)]),fill(0x0E2018,a))
+    c.restore()
+def cow(c,x,y,s,t,flip=1):
+    c.save();c.translate(x,y+math.sin(t*2+x)*3);c.scale(s*flip,s)
+    for lx in(-140,-90,90,140):c.drawLine(lx,-140,lx,-10,line(INK,46));c.drawLine(lx,-140,lx,-10,line(0xF4F1EA,30));rrect(c,lx-20,-22,40,24,6,INK,0)
+    rrect(c,-190,-310,380,190,70,0xF4F1EA,11);c.save();c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-185,-305,370,180),66,66),skia.ClipOp.kIntersect,True)
+    for a,b,w,h in((-130,-330,150,120),(40,-250,120,150),(-190,-180,90,90)):c.drawOval(skia.Rect.MakeXYWH(a,b,w,h),fill(0x2A1E22))
+    c.restore();c.translate(215,-320)
+    for sg in(-1,1):shape(c,[(sg*40,-60),(sg*96,-110,sg*80,-140),(sg*60,-110,sg*20,-70)],0xEDE0C0,7);shape(c,[(sg*60,-40),(sg*130,-50),(sg*110,0),(sg*60,-10)],0xF4F1EA,8)
+    circ(c,0,0,84,0xF4F1EA,10);oval(c,0,52,70,44,0xF0A8A8,9)
+    for sg in(-1,1):circ(c,sg*32,-14,13,INK,0);circ(c,sg*24,52,8,INK,0)
+    c.restore()
+def blocks(c,t,night=0,sc=0):
+    grad(c,[0x5E6E80,0xA8B4BC,0xD6D2C4] if not night else [0x070B18,0x1A2440,0x39405A],[0,.4,.68]);r=random.Random(5)
+    for i in range(5):
+        x=-260+i*300-sc*.3;h=560+(i%3)*130;f=[0x8E9094,0x9C968A,0x7E8890][i%3];rrect(c,x,1360-h,276,h+30,4,f if not night else mix(f,0x0A1024,.6),11)
+        for a in range(4):
+            for b in range(int(h/92)-1):c.drawRect(skia.Rect.MakeXYWH(x+26+a*62,1360-h+40+b*92,38,50),fill(([0xFFD874,0x141A2E][r.random()<.6]) if night else 0x55657A));c.drawRect(skia.Rect.MakeXYWH(x+26+a*62,1360-h+40+b*92,38,50),line(INK,5))
+    floor(c,1360,0x7E7C78 if not night else 0x5A6280);c.drawRect(skia.Rect.MakeXYWH(-400,1470,2000,900),fill(0x4C4E56 if not night else 0x464D68));c.drawLine(-400,1470,1600,1470,line(INK,9))
+def volga(c,x,y,s,t,beam=0,f=0x1A1B24):
+    c.save();c.translate(x,y+math.sin(t*20)*2);c.scale(s,s)
+    if beam:c.drawPath(poly([(350,-80),(1100,-170),(1100,60)]),fill(0xFFF1B0,.3))
+    shape(c,[(-370,-50),(-380,-130),(-220,-155),(-140,-262),(100,-262),(190,-158),(360,-140),(372,-50)],f,12);c.drawLine(-360,-104,360,-104,line(0xDDE3EA,8))
+    for w in([(-196,-158),(-126,-240),(-20,-240),(-20,-158)],[(4,-158),(4,-240),(90,-240),(160,-158)]):
+        shape(c,w,0xF6F4EC,8)
+        for k in range(4):q=(k+1)/5;c.drawLine(lerp(w[0][0],w[3][0],q),-160,lerp(w[1][0],w[2][0],q),-238,line(0xB8B4A8,5))
+    for X in(-225,230):circ(c,X,-42,66,0x15161E,10);circ(c,X,-42,44,0xF4F4F2,7);circ(c,X,-42,18,0xC8CDD6,6)
+    circ(c,352,-104,20,0xFFE68A,6);c.restore()
+def volgaf(c,x,y,s,t,on=1):
+    c.save();c.translate(x,y+math.sin(t*24)*2);c.scale(s,s)
+    for X in(-230,230):rrect(c,X-52,-70,104,90,16,0x15161E,9)
+    shape(c,[(-240,-300),(-180,-470),(180,-470),(240,-300)],0x1A1B24,12);shape(c,[(-200,-310),(-156,-440),(156,-440),(200,-310)],0xF6F4EC,8)
+    for k in range(9):q=(k+1)/10;c.drawLine(lerp(-200,200,q),-312,lerp(-156,156,q),-438,line(0xB8B4A8,5))
+    rrect(c,-310,-310,620,260,50,0x1A1B24,12);rrect(c,-150,-210,300,96,18,0xC8CDD6,9)
+    for k in range(9):c.drawLine(-120+k*30,-202,-120+k*30,-122,line(INK,8))
+    for X in(-228,228):
+        if on:glow(c,X,-190,210,0xFFF1B0,.8)
+        circ(c,X,-190,56,0xFFF6D0 if on else 0x9AA2B0,11)
+    rrect(c,-330,-84,660,44,20,0xDDE3EA,10);c.restore()
+def carwin(c,who,p,t,open=1,s=1.5):
+    """ventanilla del conductor, de cerca"""
+    grad(c,[0x05070F,0x141A2E,0x05070F]);c.drawRect(skia.Rect.MakeXYWH(-300,560,1700,1500),fill(0x15161E));c.drawRect(skia.Rect.MakeXYWH(90,640,900,640),fill(0x07080F));c.save();c.clipRect(skia.Rect.MakeXYWH(90,640,900,640))
+    char(c,560,1830,s,who,dict(dict(noblink=1),**p),t);h=640*(1-open)
+    if h>2:
+        c.drawRect(skia.Rect.MakeXYWH(90,1280-h,900,h),fill(0xF6F4EC))
+        for i in range(12):c.drawLine(120+i*78,1280-h,120+i*78,1280,line(0xB8B4A8,9))
+        c.drawLine(90,1280-h,990,1280-h,line(INK,10))
+    c.restore();c.drawRoundRect(skia.Rect.MakeXYWH(90,640,900,640),50,50,line(INK,40));c.drawRoundRect(skia.Rect.MakeXYWH(90,640,900,640),50,50,line(0xC8CDD6,18));c.drawLine(-300,1420,1400,1420,line(0xDDE3EA,18));rrect(c,680,1490,230,54,24,0xDDE3EA,10);c.drawLine(0,560,1400,560,line(INK,14))
+def alley(c,t,sc=0):
+    grad(c,[0x070B1E,0x1F2C52,0x3E4A6A],[0,.45,.7]);stars(c,t);moon(c,800,640,80)
+    for i in range(4):
+        for sg in(-1,1):
+            X=540+sg*(600-i*120);w=150;h=900-i*170;f=[0xC9785A,0xD9A85A,0x7A9AA8,0xB86A7A][(i+(sg>0))%4];f=mix(f,0x0A1030,.45);rrect(c,X-w/2-(60 if sg<0 else 0),1330-h+i*18,w+60,h,4,f,10);yy=1330-h*.55;rrect(c,X-34,yy,68,96,34,0x141A2E if (i+sg)%2 else 0xFFD27A,8);shape(c,[(X-w/2-90,1330-h+i*18),(X+w/2+90,1330-h+i*18),(X+w/2+60,1290-h+i*18),(X-w/2-60,1290-h+i*18)],0x6A3428,8)
+    floor(c,1330,0x4A4658);r=random.Random(3)
+    for k in range(50):x,y=r.random()*1400-160,1360+r.random()*600;c.drawOval(skia.Rect.MakeXYWH(x,y,70,24),line(0x35324A,6))
+def tanque(c,x,y,s,t):
+    c.save();c.translate(x,y);c.scale(s,s);rrect(c,-260,-190,520,200,16,0x9A968E,12);c.drawOval(skia.Rect.MakeXYWH(-236,-222,472,70),fill(0x3E86B0));c.drawOval(skia.Rect.MakeXYWH(-236,-222,472,70),line(INK,11))
+    for i in range(3):c.drawOval(skia.Rect.MakeXYWH(-160+i*90+math.sin(t*2+i)*14,-200+i*8,80,14),line(0xBFE6FF,5,.8))
+    for i in range(4):c.drawLine(-180+i*120,-150,-180+i*120,4,line(0x7A766E,6))
+    c.restore()
+def comb(c,x,y):
+    c.save();c.translate(x,y);rrect(c,-60,-30,120,30,8,0xF2C22E,7)
+    for i in range(6):c.drawLine(-48+i*19,0,-48+i*19,34,line(INK,10));c.drawLine(-48+i*19,0,-48+i*19,30,line(0xF2C22E,5))
+    c.restore()
+def horsehead(c,x,y,s,t,mouth=0):
+    c.save();c.translate(x,y);c.scale(s,s);f=0x7A4A30
+    shape(c,[(-190,-110),(-250,160,-200,420),(200,420),(250,160,190,-110),(0,-280,-190,-110)],0x100C14,10)
+    for sg in(-1,1):shape(c,[(sg*60,-170),(sg*70,-300),(sg*150,-190),(sg*120,-120)],f,10)
+    shape(c,[(-130,-150),(0,-210,130,-150),(150,-20,100,120),(120,300,0,310),(-120,300,-100,120),(-150,-20,-130,-150)],f,12)
+    shape(c,[(-24,-170),(24,-170),(34,120),(-34,120)],0xE9DCC8,0);shape(c,[(-60,-180),(-10,-60),(10,-150),(40,-50),(70,-180),(0,-215,-60,-180)],0x100C14,7)
+    oval(c,0,226,104,82,mix(f,0,.25),10)
+    for sg in(-1,1):circ(c,sg*82,-40,42,0xFFF2C0,9);circ(c,sg*82,-40,17,0xC0182A,0);oval(c,sg*44,206,16,22,INK,0)
+    if mouth:
+        rrect(c,-66,250,132,30+mouth*46,18,0x7A1F2E,9)
+        for i in range(5):rrect(c,-54+i*22,252,20,24,3,0xF4EFD6,5)
+    c.restore()
+def siguanaba(c,x,y,s,p,t):
+    char(c,x,y,s,SIG,dict(dict(mouth='none',noblink=1),**p),t);horsehead(c,x,y-640*s,.95*s,t,p.get('m',0))
+def cliff(c,t):
+    grad(c,[0x070B1E,0x1F2C52,0x4A5A7A],[0,.45,.75]);stars(c,t);moon(c,800,640,90);c.drawPath(poly([(-200,1300),(160,1000),(420,1220),(760,960),(1300,1300),(1300,2000),(-200,2000)]),fill(0x16233E))
+    fog(c,t,1500,.5);fog(c,t+5,1640,.5);shape(c,[(-200,1500),(560,1500),(620,1560),(560,1680),(610,1800),(540,2100),(-200,2100)],0x5A4A3E,12);c.drawPath(poly([(-200,1500),(560,1500)],False),line(0x3A7050,20))
+def ball(c,t):
+    grad(c,[0x24102E,0x7A2E4A,0xC8743C],[0,.5,.75]);
+    for i in range(7):x=(i*200+math.sin(t+i)*60)%1200-60;y=620+(i*131)%600;c.drawCircle(x,y,34,fill(0xFFE9B0,.18+.14*math.sin(t*3+i)))
+    for i in range(6):x=60+i*200;rrect(c,x-36,560,72,800,6,0x9A4A3A,9);c.drawLine(x-36,640,x+36,640,line(INK,7))
+    c.drawLine(540,-20,540,560,line(INK,9));circ(c,540,640,92,0xDDE6F2,11)
+    for i in range(5):c.drawLine(454,590+i*25,626,590+i*25,line(0x8A96AC,4))
+    for i in range(7):c.drawLine(478+i*21,560,478+i*21,722,line(0x8A96AC,4))
+    floor(c,1360,0x8A4A2C)
+    for i in range(9):c.drawLine(540+(i-4)*140,1360,540+(i-4)*420,2100,line(0x6A3620,6))
+def tomb(c,x,y,s,cross=0):
+    c.save();c.translate(x,y);c.scale(s,s)
+    if cross:rrect(c,-16,-170,32,180,4,0x8E96A4,8);rrect(c,-60,-130,120,30,4,0x8E96A4,8)
+    else:shape(c,[(-60,10),(-60,-90),(-60,-150,0,-150),(60,-150,60,-90),(60,10)],0x9AA2B0,9);text(c,'R.I.P.',0,-70,34,0x4A5262)
+    c.restore()
+def gate(c,t,bent=0,z=0,burn=0):
+    grad(c,[0x070B1E,0x1F2C52,0x3E5068],[0,.45,.7]);stars(c,t);moon(c,830,680,80)
+    c.drawRect(skia.Rect.MakeXYWH(-400,1300,2000,900),fill(0x24382F))
+    for i in range(7):tomb(c,120+i*150,1330+(i%2)*50,.8+.2*(i%3),i%3==1)
+    fog(c,t,1330,.35)
+    for i in range(13):
+        x=180+i*60;b=0
+        if bent and i in(5,6,7):b=(-46,0,46)[i-5]
+        if bent and i==6:continue
+        p=[(x,900),(x+b*2.2,1200,x,1500)];c.drawPath(poly(p,False),line(INK,30));c.drawPath(poly(p,False),line(0x59627A,16))
+        if burn and i in(5,7):
+            c.drawPath(poly([(x+b*.7,1080),(x+b*1.1,1200,x+b*.7,1320)],False),line(0x2A1410,18));glow(c,x+b,1200,90,0xFF7A2A,.5)
+            for k in range(4):c.drawLine(x+b-26,1160+k*24,x+b+26,1156+k*24,line(0x120A08,14))
+        shape(c,[(x-16,900),(x,850),(x+16,900)],0x59627A,7)
+    for y in(960,1470):c.drawLine(150,y,930,y,line(INK,36));c.drawLine(150,y,930,y,line(0x59627A,20))
+    for x in(100,980):rrect(c,x-75,800,150,740,6,0x8A8478,12);rrect(c,x-95,770,190,50,6,0xA8A294,11)
+    rrect(c,190,700,700,120,14,0x2A2F3E,12);text(c,'RESURRECCIÓN',540,784,76,0xE9E2CF);c.drawLine(100,760,190,760,line(INK,16));c.drawLine(890,760,980,760,line(INK,16))
+    c.drawRect(skia.Rect.MakeXYWH(-400,1540,2000,900),fill(0x3A3F4E));c.drawLine(-400,1540,1600,1540,line(INK,10))
+def bath(c,t,ref=None,crack=0,drip_=0,dark=0,tap=1):
+    grad(c,[0xA8D8D0,0xC8E8DE,0x8ABAB4] if not dark else [0x1A3A44,0x3E6E74,0x1A3A44]);
+    for i in range(12):c.drawLine(i*110-60,0,i*110-60,1500,line(0x7AA8A4 if not dark else 0x24505A,5))
+    for i in range(14):c.drawLine(-200,i*110,1400,i*110,line(0x7AA8A4 if not dark else 0x24505A,5))
+    c.drawRect(skia.Rect.MakeXYWH(210,600,660,680),fill(0x0E1F2C if dark else 0xDDF2F4));c.save();c.clipRect(skia.Rect.MakeXYWH(210,600,660,680))
+    if ref:ref()
+    c.drawPath(poly([(230,900),(480,600),(560,600),(230,1000)]),fill(0xFFFFFF,.12))
+    if crack:
+        for a in range(9):q=a*.7;c.drawPath(poly([(540,940),(540+150*math.cos(q),940+150*math.sin(q)),(540+420*math.cos(q+.12),940+420*math.sin(q+.12))],False),line(0xFFFFFF,6))
+    c.restore();c.drawRoundRect(skia.Rect.MakeXYWH(210,600,660,680),20,20,line(INK,44));c.drawRoundRect(skia.Rect.MakeXYWH(210,600,660,680),20,20,line(0xE8DCC4,24))
+    shape(c,[(230,1470),(850,1470),(790,1640,540,1660),(290,1640,230,1470)],0xF4F6F9,13);rrect(c,460,1640,160,320,10,0xE2E8EE,12);oval(c,540,1480,270,30,0xC8D6E0,9)
+    if tap:
+        rrect(c,505,1360,70,110,12,0xC8CDD6,10);rrect(c,505,1350,70,40,12,0xC8CDD6,9)
+        for sg in(-1,1):rrect(c,540+sg*90-28,1390,56,40,12,0xD8263C if sg<0 else 0x3E78C2,9)
+        if drip_:c.drawLine(540,1400,540,1490+0,line(0x8CCBFF,26,.9));[c.drawCircle(540+math.cos(k*1.7)*60*((t*2+k*.2)%1),1480-40*((t*2+k*.2)%1),9,fill(0xBFE6FF)) for k in range(6)]
+def mansion(c,x,y,s,fire=0,t=0,sign='ESCOLA'):
+    c.save();c.translate(x,y);c.scale(s,s);rrect(c,-420,-420,840,430,6,0xE9D9B0,13);shape(c,[(-470,-420),(0,-600),(470,-420)],0xA8523A,13)
+    for i in range(6):
+        if i in(2,3):continue
+        for yy in(-370,-170):rrect(c,-380+i*134,yy,90,130,8,0xFF9A2A if fire else 0x55708A,9);c.drawLine(-335+i*134,yy,-335+i*134,yy+130,line(INK,6))
+    rrect(c,-90,-190,180,200,8,0x6B4128,11);c.drawLine(0,-190,0,10,line(INK,8));rrect(c,-150,-370,300,90,10,0x2F5A38,9);text(c,sign,0,-304,60,0xFFFFFF)
+    for X in(-170,170):rrect(c,X-22,-410,44,420,4,0xF6F0DC,9)
+    if fire:
+        for i in range(8):flame(c,-380+i*110,-400+(i%2)*60,1.1+.3*(i%3),t+i)
+    c.restore()
+def flame(c,x,y,s,t):
+    c.save();c.translate(x,y);c.scale(s,s*(1+.12*math.sin(t*11)));w=math.sin(t*9)*14
+    shape(c,[(-60,20),(-90,-60,-30+w,-120),(-20+w,-90),(0+w,-190),(60+w,-120,50,-70),(66,-90),(90,-20,60,20)],0xF2702A,8);c.drawPath(poly([(-30,16),(-40,-40,0+w*.6,-100),(44,-40,30,16)]),fill(0xF2D64C));c.restore()
+def balete(c,x,y,s,f=0x1B3A34):
+    c.save();c.translate(x,y);c.scale(s,s);b=0x4A3A34
+    for k in range(7):q=-150+k*50;c.drawPath(poly([(q*1.5,0),(q*.6,-240,q*.5,-560)],False),line(INK,46));
+    for k in range(7):q=-150+k*50;c.drawPath(poly([(q*1.5,0),(q*.6,-240,q*.5,-560)],False),line(mix(b,0,.12*(k%2)),28))
+    for a,bb,r in((-230,-640,190),(0,-740,230),(230,-640,190),(-90,-560,170),(110,-560,170)):circ(c,a,bb,r,f,0)
+    for k in range(9):q=-300+k*75;c.drawPath(poly([(q,-560),(q+12,-420,q-6,-330-(k%3)*50)],False),line(mix(b,0,.3),7))
+    c.restore()
+def balroad(c,t,sp=1,beam=1):
+    road(c,t,sp,0,beam)
+    for i in range(6):
+        q=1-((i/6+t*.3*sp)%1);z=q**.4;y=lerp(1980,1130,z);w=lerp(720,16,z);s=lerp(2.1,.12,z);balete(c,540+(-1.7 if i%2 else 1.7)*w,y,s)
+    for i in range(7):circ(c,i*190-40,480+(i%2)*50+math.sin(t+i)*8,170,0x10261F,0)
+def taxi(c,x,y,s,t):
+    car(c,x,y,s,t,0xF2C22E);c.save();c.translate(x,y);c.scale(s,s);rrect(c,-60,-306,120,48,10,0xFFFFFF,8);text(c,'TAXI',0,-270,36,INK)
+    for i in range(10):c.drawRect(skia.Rect.MakeXYWH(-150+i*30,-118+(i%2)*14,30,14),fill(INK))
+    c.restore()
+def rmirror(c,t,who=None,p=None,zoomin=1):
+    """retrovisor gigante"""
+    grad(c,[0x060A18,0x1A2745,0x060A18])
+    for i in range(20):x=(i*137)%1080;y=(i*211+t*700)%H;c.drawLine(x,y,x-6,y+60,line(0xA9D3E6,4,.25))
+    c.drawLine(540,480,540,760,line(INK,60));c.drawLine(540,480,540,760,line(0x3A3F52,34));rrect(c,70,740,940,560,110,0x2A2E3E,16);c.save();c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(110,780,860,480),80,80),skia.ClipOp.kIntersect,True);grad(c,[0x0E1630,0x24345A,0x3A2430]);rrect(c,60,1120,960,300,60,0x5A3340,12)
+    if who:char(c,540,1950,1.55,who,dict(dict(noblink=1,mouth='flat'),**(p or {})),t)
+    c.restore();c.drawRoundRect(skia.Rect.MakeXYWH(110,780,860,480),80,80,line(INK,10));c.drawPath(poly([(170,1000),(330,790),(390,790),(170,1080)]),fill(0xFFFFFF,.12))

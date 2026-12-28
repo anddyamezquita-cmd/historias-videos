@@ -1,0 +1,68 @@
+[
+ [
+  "hook",
+  "Si en el monte oyes a una mujer pidiendo auxilio, no vayas. Y si ves la huella de un solo pie, ya es tarde. Al final te digo a quién protege.",
+  "monte auxilio no huella solo tarde final",
+  0
+ ],
+ [
+  "monte",
+  "Colombia, montañas del Tolima. Un cazador se queda solo en la selva, de noche.",
+  "Colombia Tolima cazador solo noche",
+  0
+ ],
+ [
+  "voz",
+  "De pronto, escucha un lamento. Es una mujer hermosa, perdida entre los árboles. Le pide que la acompañe a su casa.",
+  "lamento mujer hermosa perdida casa",
+  0
+ ],
+ [
+  "follow",
+  "Él la sigue. Cada vez más adentro. Cada vez más lejos del camino.",
+  "sigue adentro lejos",
+  0
+ ],
+ [
+  "reveal",
+  "Hasta que ella se detiene, y él mira hacia abajo. Tiene una sola pierna. Y termina en una pezuña.",
+  "abajo sola pierna pezuña",
+  1
+ ],
+ [
+  "chase",
+  "Entonces se convierte en una fiera, y lo persigue dando saltos enormes entre los árboles.",
+  "fiera persigue saltos",
+  0
+ ],
+ [
+  "origin",
+  "¿Quién era? Cada pueblo cuenta algo distinto. Una versión dice que su marido, ciego de celos, le cortó la pierna con un hacha. Por eso odia las hachas y los machetes.",
+  "Quién marido celos hacha odia machetes",
+  0
+ ],
+ [
+  "save",
+  "¿Cómo te salvas? Dicen que solo hay un refugio: meterte entre los animales de la casa. Los perros, las vacas y los bueyes. Ella no cruza esa línea.",
+  "salvas refugio animales Perros vacas no línea",
+  0
+ ],
+ [
+  "protect",
+  "Y ahora, lo que casi nadie cuenta. En muchas versiones no ataca a cualquiera: persigue al que tala el bosque y al que mata a sus animales. Para algunos no es un monstruo. Es la selva, defendiéndose.",
+  "nadie tala mata monstruo selva defendiéndose",
+  0
+ ],
+ [
+  "you",
+  "Así que, si entras al monte y ves una huella, busca la otra. Si no está, corre.",
+  "huella otra corre",
+  0
+ ],
+ [
+  "cta",
+  "¿Qué espanto cuida los montes de tu país? Escríbelo en los comentarios. Y recuerda:",
+  "espanto país comentarios recuerda",
+  0
+ ]
+]

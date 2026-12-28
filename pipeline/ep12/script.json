@@ -1,0 +1,62 @@
+[
+ [
+  "hook",
+  "Si manejas de noche por esta calle, no mires el espejo retrovisor. Y al final te digo quién pudo inventarlo todo.",
+  "noche calle no retrovisor final inventarlo",
+  0
+ ],
+ [
+  "street",
+  "Filipinas. Avenida Balete, cerca de Manila. Una calle oscura, cubierta por árboles enormes. Allí se cree que el balete es la casa de los espíritus.",
+  "Filipinas Balete Manila oscura árboles espíritus",
+  0
+ ],
+ [
+  "taxi",
+  "Un taxista ve a una mujer de blanco levantando la mano. Se detiene, y ella sube atrás, sin decir una palabra.",
+  "taxista blanco mano atrás palabra",
+  0
+ ],
+ [
+  "mirror",
+  "Él mira por el espejo. Un rostro pálido lo observa. Frena, se da la vuelta, y no hay nadie.",
+  "espejo pálido Frena vuelta nadie",
+  1
+ ],
+ [
+  "captain",
+  "Y no solo les pasó a taxistas. Un capitán de la policía contó que la llevó en su patrulla, y que cerró las puertas con seguro. Cuando volteó, ella ya no estaba. Y las puertas seguían cerradas.",
+  "capitán policía patrulla seguro no cerradas",
+  0
+ ],
+ [
+  "who",
+  "¿Quién era? Unos dicen que una joven atropellada por un taxi. Otros, que una estudiante que nunca llegó a su casa.",
+  "Quién atropellada estudiante nunca casa",
+  0
+ ],
+ [
+  "bandit",
+  "También hay quien piensa que el cuento servía para alejar a la gente, porque en esa calle había asaltantes.",
+  "cuento alejar asaltantes",
+  0
+ ],
+ [
+  "twist",
+  "Y ahora, el giro. Cuentan que un periodista confesó que él y sus compañeros se la inventaron, un día que no había noticias. Pero nadie ha podido probar esa confesión. O sea: hasta la mentira podría ser una leyenda.",
+  "giro periodista inventaron noticias probar mentira leyenda",
+  0
+ ],
+ [
+  "you",
+  "Así que, si manejas solo esta noche, y sientes frío en la nuca, no mires al espejo.",
+  "solo noche frío nuca no espejo",
+  0
+ ],
+ [
+  "cta",
+  "¿Hay alguna calle de tu ciudad que evitas de noche? Escríbelo en los comentarios. Y recuerda:",
+  "calle ciudad evitas comentarios recuerda",
+  0
+ ]
+]

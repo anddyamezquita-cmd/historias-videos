@@ -27,3 +27,9 @@ Voz: huggingface.co/rhasspy/piper-voices es_ES-davefx-medium con `lat.json` en `
 Archivos de `motor/` en la raíz; una carpeta por episodio con script.json, new.py y cover.py, y enlaces a fonts, voices, wm y v.
 Orden: takes.sh (voz y tiempos), run.sh (escenas, hoja de contacto, portada, mezcla), render1.py k 4, fin.sh (une y pone la miniatura).
 - Los videos se dejan programados directamente en Facebook (create_video_post con scheduled_publish_time); las tareas diarias de publicación están apagadas.
+
+## Tanda 2 (episodios 7 a 12: 31 dic, 1 y 2 ene)
+- 07 Colombia La Patasola; 08 Polonia La Volga negra (NO Rusia: los folcloristas la situan en Polonia; evitar variantes antisemitas); 09 Guatemala La Siguanaba; 10 EE. UU. Resurrection Mary; 11 Brasil La rubia del bano (los historiadores no confirman que sea Maria Augusta); 12 Filipinas Balete Drive (la "confesion" del periodista tampoco esta probada).
+- Sin usar todavia: Chile El Caleuche, Argentina La Luz Mala.
+- Escenarios nuevos en motor/lib.py (final del archivo): pata, volga, volgaf, carwin, blocks, alley, tanque, siguanaba, horsehead, cliff, ship, ball, gate, bath, mansion, balete, balroad, taxi, rmirror. Sonidos nuevos en mixg.py: moo, chop, tick, ting, bell, creak, flush, fire, waves.
+- Tomas: voz2.sh ep 1.07 a|b en paralelo, al2.sh ep_a, copiar la mejor a ep/. OJO: cue(escena,palabra,n) ignora mayusculas ("Los" tambien cuenta "los"): revisar n.

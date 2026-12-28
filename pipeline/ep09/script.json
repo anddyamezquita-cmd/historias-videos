@@ -1,0 +1,74 @@
+[
+ [
+  "hook",
+  "Si ves a una mujer de espaldas, peinándose junto al agua, no la llames. No quieres verle la cara. Al final te digo qué tienes que morder para salvarte.",
+  "espaldas agua no cara final morder salvarte",
+  0
+ ],
+ [
+  "night",
+  "Guatemala, de madrugada. Un hombre mujeriego vuelve a su casa, solo, por un callejón oscuro.",
+  "Guatemala madrugada mujeriego solo oscuro",
+  0
+ ],
+ [
+  "woman",
+  "Junto al tanque de agua hay una mujer de blanco. Tiene el pelo negro, larguísimo, y se peina con un peine de oro.",
+  "tanque blanco pelo larguísimo peine oro",
+  0
+ ],
+ [
+  "walk",
+  "Él le habla. Ella no contesta. Solo le hace una seña con la mano, y empieza a caminar. Él la sigue por una calle. Luego por otra. Siempre de espaldas.",
+  "habla no seña sigue siempre espaldas",
+  0
+ ],
+ [
+  "edge",
+  "Y cuando se da cuenta, ya no hay casas. Está al borde de un barranco.",
+  "casas borde barranco",
+  0
+ ],
+ [
+  "turn",
+  "Entonces, ella se da la vuelta. Y tiene cara de caballo.",
+  "vuelta cara caballo",
+  1
+ ],
+ [
+  "fall",
+  "Algunos se vuelven locos de miedo. Otros caen al vacío.",
+  "locos miedo vacío",
+  0
+ ],
+ [
+  "voice",
+  "Y hay algo peor. En algunos pueblos dicen que imita a la mujer que tú quieres. Su figura. Su voz. Para que confíes.",
+  "peor imita quieres figura voz confíes",
+  0
+ ],
+ [
+  "save",
+  "¿Cómo te salvas? Muerde una cruz o una medalla. Y en otros lugares dicen: muerde tu propio machete.",
+  "salvas Muerde cruz medalla machete",
+  0
+ ],
+ [
+  "origin",
+  "Y ahora, el detalle que la delata. Cuando llegaron los españoles, en América ya no había caballos. Los trajeron ellos. Así que esa cara es una pista: la leyenda, como la conocemos, nació después de la conquista.",
+  "delata españoles caballos pista después conquista",
+  0
+ ],
+ [
+  "you",
+  "Así que, si esta noche alguien que conoces camina delante de ti, y no voltea, no la sigas.",
+  "noche conoces voltea no sigas",
+  0
+ ],
+ [
+  "cta",
+  "¿Cómo la llaman en tu país? Escríbelo en los comentarios. Y recuerda:",
+  "llaman país comentarios recuerda",
+  0
+ ]
+]

@@ -58,7 +58,18 @@ def drip():q=ln(.3);return rev(np.sin(P2*(900*q+1500*q*q))*np.exp(-q*24),1.2,.5)
 def neigh():n=int(1.1*SR);q=np.arange(n)/n;f=900*(1-.55*q)*(1+.09*np.sin(P2*13*q*1.1));p=P2*np.cumsum(f)/SR;return flt(np.sign(np.sin(p))*.4+np.sin(p)*.6,[500,3000],'band')*np.sin(np.pi*q)**.5
 def slash():q=ln(.6);return flt(nz(len(q)),[3000,9000],'band')*np.exp(-q*14)
 def beatfx():o=np.zeros(int(2.6*SR));[add(o,thump(60),k*.85+j*.22,1) for k in range(3) for j in(0,1)];return o[:int(2.6*SR)]
-G=dict(boom=(boom,.65),sting=(sting,.7),bark=(bark,.42),bones=(bones,.32),thunder=(thunder,.3),knock=(knock,.8),skid=(skid,.3),drip=(drip,.35),neigh=(neigh,.13),slash=(slash,.5),wail=(wail,.28),beatfx=(beatfx,.8),click=(lambda:knock()[:2500],.6),whist=(lambda:rev(wh(SC,.2),1.2,.4),.16),whistfar=(lambda:rev(wh(SC,.22),2,.95),.075))
+def moo():n=int(1.3*SR);q=np.arange(n)/n;p=P2*np.cumsum(150+40*np.sin(np.pi*q))/SR;return flt(np.sign(np.sin(p)),[120,900],'band')*np.sin(np.pi*q)**.6
+def chop():q=ln(.2);return np.sin(P2*240*q)*np.exp(-q*30)+flt(nz(len(q)),[900,4000],'band')*np.exp(-q*70)
+def tick():
+    o=np.zeros(int(3*SR))
+    for k in range(6):q=ln(.05);w=np.sin(P2*(2100 if k%2 else 1600)*q)*np.exp(-q*90);a=int(k*.5*SR);o[a:a+len(w)]+=w
+    return o
+def ting():q=ln(1.2);return sum(np.sin(P2*f*q)*np.exp(-q*d) for f,d in((1760,3),(2640,4),(4400,7)))*.4
+def bell():q=ln(1.2);return sum(np.sin(P2*f*q) for f in(1180,1770,2950))*(np.sin(P2*22*q)>-.2)*np.minimum(1,(1.2-q)/.3)*.35
+def creak():n=int(1.1*SR);q=np.arange(n)/SR;p=P2*np.cumsum(260+120*np.sin(P2*1.1*q)+40*np.sin(P2*9*q))/SR;return flt(np.sign(np.sin(p))*(np.sin(P2*31*q)>-.3),[300,2600],'band')*np.sin(np.pi*q/1.1)
+def flush():q=ln(2.4);return flt(nz(len(q)),[250,2600],'band')*np.minimum(1,q/.15)*np.exp(-q*1.3)
+def fire():q=ln(3);return (flt(nz(len(q)),[200,1400],'band')+(rng.random(len(q))>.9994)*4)*np.minimum(1,q/.2)*np.minimum(1,(3-q)/.6)
+G=dict(moo=(moo,.3),chop=(chop,.5),tick=(tick,.3),ting=(ting,.25),bell=(bell,.25),creak=(creak,.22),flush=(flush,.28),fire=(fire,.28),boom=(boom,.65),sting=(sting,.7),bark=(bark,.42),bones=(bones,.32),thunder=(thunder,.3),knock=(knock,.8),skid=(skid,.3),drip=(drip,.35),neigh=(neigh,.13),slash=(slash,.5),wail=(wail,.28),beatfx=(beatfx,.8),click=(lambda:knock()[:2500],.6),whist=(lambda:rev(wh(SC,.2),1.2,.4),.16),whistfar=(lambda:rev(wh(SC,.22),2,.95),.075))
 for n in ORD[1:]:add(fx,whoosh(),ST[n]-.21,.3)
 for v in tags.values():add(fx,popn(),v,.28)
 add(fx,boom(),0,.4)
@@ -70,6 +81,7 @@ for e in EV:
     at=ST[s]+(cue(s,e[2],e[4] if len(e)>4 else 0) if isinstance(e[2],str) else e[2])
     if k=='hum':add(fx,hum(e[3]),at,.1);continue
     if k=='rainfx':add(fx,bg(end,[900,6000]),ST[s],.05);continue
+    if k=='waves':add(fx,bg(end,[150,1100])*(1+.6*np.sin(P2*.35*ln(end)[:len(bg(end,[150,1100]))])),ST[s],.07);continue
     if k=='engine':add(fx,bg(end,[60,220]),ST[s],.22);continue
     if k=='whist2':
         for w,f in zip(['Do','re','mi','fa','sol','la','si'],SC):add(fx,rev(wh([f],.3),1.2,.4),ST[s]+cue(s,w),.13)
