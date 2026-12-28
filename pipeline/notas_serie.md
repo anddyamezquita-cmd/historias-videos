@@ -33,3 +33,6 @@ Orden: takes.sh (voz y tiempos), run.sh (escenas, hoja de contacto, portada, mez
 - Sin usar todavia: Chile El Caleuche, Argentina La Luz Mala.
 - Escenarios nuevos en motor/lib.py (final del archivo): pata, volga, volgaf, carwin, blocks, alley, tanque, siguanaba, horsehead, cliff, ship, ball, gate, bath, mansion, balete, balroad, taxi, rmirror. Sonidos nuevos en mixg.py: moo, chop, tick, ting, bell, creak, flush, fire, waves.
 - Tomas: voz2.sh ep 1.07 a|b en paralelo, al2.sh ep_a, copiar la mejor a ep/. OJO: cue(escena,palabra,n) ignora mayusculas ("Los" tambien cuenta "los"): revisar n.
+
+## Avisos al usuario (pedido 28 dic)
+Al publicar o programar, NO mandar resumen largo ni tablas: una sola linea ("Listo, programados hasta el dia X"). Solo anadir algo si hubo un fallo o si necesita hacer algo.
